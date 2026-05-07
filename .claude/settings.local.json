@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Test-Path *)",
+      "PowerShell(git config *)",
+      "PowerShell(Get-ChildItem -Recurse -File | Where-Object { $_.Length -gt 100000 } | Select-Object @{Name='Size \\(KB\\)';Expression={[math]::Round\\($_.Length/1KB,2\\)}}, @{Name='Size \\(MB\\)';Expression={[math]::Round\\($_.Length/1MB,2\\)}}, FullName | Sort-Object 'Size \\(KB\\)' -Descending | Format-Table -AutoSize)",
+      "PowerShell(ssh -T git@github.com)",
+      "PowerShell(git checkout *)",
+      "PowerShell(git add *)",
+      "PowerShell(git count-objects *)",
+      "PowerShell(git *)"
+    ]
+  }
+}
